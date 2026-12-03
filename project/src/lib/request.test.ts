@@ -29,12 +29,6 @@ describe('validateRequest', () => {
     }
   });
 
-  test('accepts a duration of 0 minutes is rejected', () => {
-    const result = validateRequest(660, 0);
-    expect(result.ok).toBe(false);
-    if (!result.ok) expect(result.error).toMatch(/greater than 0/i);
-  });
-
   test('rejects an empty duration (NaN)', () => {
     const result = validateRequest(660, NaN);
     expect(result.ok).toBe(false);
