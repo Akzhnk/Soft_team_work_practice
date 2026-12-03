@@ -22,7 +22,7 @@ export function validateRequest(start: number, duration: number): RequestValidat
   if (duration > MAX_BOOKING_MINUTES) {
     return {
       ok: false,
-            error: `Duration must be ${MAX_BOOKING_MINUTES} minutes or less (you entered ${duration}). Please choose a shorter booking.`,
+                error: `Duration must be ${MAX_BOOKING_MINUTES} minutes or less (you entered ${duration}). Please choose a shorter booking.`,
     };
   }
   return { ok: true, start, end: start + duration };
