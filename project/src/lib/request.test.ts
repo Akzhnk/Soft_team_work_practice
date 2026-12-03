@@ -19,10 +19,20 @@ describe('validateRequest', () => {
     if (!result.ok) expect(result.error).toMatch(/greater than 0/i);
   });
 
-  test('rejects a duration of 121 minutes', () => {
+  test('rejects a duration of 121 minutes with the new message', () => {
     const result = validateRequest(600, MAX_BOOKING_MINUTES + 1);
     expect(result.ok).toBe(false);
-    if (!result.ok) expect(result.error).toMatch(/120 minutes/i);
+    if (!result.ok) {
+      expect(result.error).toBe(
+        'Duration must be 120 minutes or less (you entered 121). Please choose a shorter booking.'
+      );
+    }
+  });
+
+  test('accepts a duration of 0 minutes is rejected', () => {
+    const result = validateRequest(660, 0);
+    expect(result.ok).toBe(false);
+    if (!result.ok) expect(result.error).toMatch(/greater than 0/i);
   });
 
   test('rejects an empty duration (NaN)', () => {
